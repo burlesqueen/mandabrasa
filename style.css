@@ -1,0 +1,387 @@
+/* ============================================================
+   MandaBrasa — Design System Global
+   Mangue Beat Tech: Verde Mangue + Amarelo Maracatu + Preto
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ── Variáveis ─────────────────────────────────────────────── */
+:root {
+  /* Cores principais */
+  --verde:        #1A4A2E;
+  --verde-mid:    #2D6B46;
+  --verde-claro:  #3A8A54;
+  --verde-bg:     #0D2619;
+  --amarelo:      #D4B800;
+  --amarelo-claro:#F0E060;
+  --amarelo-pale: #2A2600;
+
+  /* Neutros escuros */
+  --preto:        #0A0A0A;
+  --cinza-escuro: #111111;
+  --cinza-card:   #1A1A1A;
+  --cinza-borda:  #262626;
+  --cinza-suave:  #7A7A7A;
+  --branco:       #F4F1E8;
+
+  /* Feedback */
+  --erro:         #C05050;
+  --erro-bg:      #2A1010;
+  --sucesso:      var(--verde-claro);
+
+  /* Tipografia */
+  --sans: 'Space Grotesk', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+
+  /* Espaços */
+  --radius:       10px;
+  --radius-sm:    6px;
+  --radius-pill:  999px;
+  --padding-page: 48px;
+
+  /* Sombras */
+  --sombra-card:  0 2px 16px rgba(0,0,0,.4);
+  --sombra-hover: 0 8px 32px rgba(0,0,0,.6);
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--preto);
+  color: var(--branco);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: var(--sans); }
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--padding-page);
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--cinza-escuro);
+  border-bottom: 1px solid var(--cinza-borda);
+  padding: 0 var(--padding-page);
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--amarelo);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.logo-text {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--branco);
+}
+.logo-text span { color: var(--amarelo); }
+.logo-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--verde-claro);
+  border: 1px solid var(--verde-mid);
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: .05em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Hamburger (mobile) */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  color: var(--branco);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px var(--padding-page) 16px;
+  border-top: 1px solid var(--cinza-borda);
+  background: var(--cinza-escuro);
+}
+.nav-mobile.aberto { display: flex; }
+
+/* ── Botões ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+  white-space: nowrap;
+  border: none;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--amarelo);
+  color: var(--preto);
+}
+.btn-primary:hover { background: var(--amarelo-claro); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--cinza-borda);
+  color: var(--branco);
+}
+.btn-ghost:hover { border-color: var(--amarelo); color: var(--amarelo); }
+
+.btn-verde {
+  background: transparent;
+  border: 1px solid var(--verde-mid);
+  color: var(--verde-claro);
+}
+.btn-verde:hover { background: var(--verde-claro); color: var(--preto); border-color: var(--verde-claro); }
+
+.btn-logout {
+  background: transparent;
+  border: 1px solid #3A2020;
+  color: #C06060;
+}
+.btn-logout:hover { background: #2A1010; }
+
+.btn-full { width: 100%; justify-content: center; padding: 12px; }
+
+/* ── Formulários ────────────────────────────────────────────── */
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--verde-claro);
+  letter-spacing: .06em;
+}
+.form-label::before { content: '// '; color: var(--cinza-borda); }
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--radius);
+  background: var(--preto);
+  color: var(--branco);
+  font-family: var(--sans);
+  font-size: 14px;
+  outline: none;
+  transition: border .18s;
+}
+.form-input::placeholder,
+.form-textarea::placeholder { color: var(--cinza-suave); }
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus { border-color: var(--amarelo); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-select { cursor: pointer; }
+.form-erro {
+  font-size: 12px;
+  color: var(--erro);
+  font-family: var(--mono);
+}
+.alerta {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.alerta-erro { background: var(--erro-bg); border: 1px solid var(--erro); color: var(--erro); }
+.alerta-ok   { background: var(--verde-bg); border: 1px solid var(--verde-mid); color: var(--verde-claro); }
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card {
+  background: var(--cinza-card);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--cinza-borda);
+  transition: background .2s;
+}
+.card:hover { border-color: var(--verde-claro); box-shadow: var(--sombra-hover); }
+.card:hover::before { background: var(--verde-claro); }
+
+/* ── Tags / Chips ───────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--verde-bg);
+  color: var(--verde-claro);
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--verde-mid);
+}
+.badge-amarelo {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--amarelo-pale);
+  color: var(--amarelo);
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--amarelo);
+}
+
+/* ── Avatar ─────────────────────────────────────────────────── */
+.avatar {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  background: var(--verde-bg);
+  border: 1px solid var(--verde-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--verde-claro);
+  flex-shrink: 0;
+}
+.avatar-lg { width: 64px; height: 64px; font-size: 20px; border-radius: 12px; }
+
+/* ── Indicador Disponível ───────────────────────────────────── */
+.disponivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--verde-claro);
+  margin-bottom: 8px;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ── Nota estrela ───────────────────────────────────────────── */
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--amarelo);
+}
+.nota-count { font-weight: 400; color: var(--cinza-suave); }
+
+/* ── Section headers ────────────────────────────────────────── */
+.sec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.sec-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--verde-claro);
+  letter-spacing: .08em;
+}
+.sec-label::before { content: '// '; color: var(--cinza-borda); }
+.ver-mais { font-size: 12px; color: var(--amarelo); font-weight: 600; cursor: pointer; }
+.ver-mais:hover { text-decoration: underline; }
+
+/* ── Grids ──────────────────────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.footer {
+  padding: 20px var(--padding-page);
+  border-top: 1px solid var(--cinza-borda);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-text {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--cinza-suave);
+}
+.footer-text span { color: var(--verde-claro); }
+
+/* ── Responsividade ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root { --padding-page: 16px; }
+
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; align-items: center; }
+
+  .cards-grid { grid-template-columns: 1fr; }
+  .cat-grid   { grid-template-columns: repeat(3, 1fr); }
+
+  .footer { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  :root { --padding-page: 14px; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  body { font-size: 14px; }
+}
